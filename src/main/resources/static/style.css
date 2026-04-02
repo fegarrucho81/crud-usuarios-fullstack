@@ -1,8 +1,238 @@
-body {
-    font-family: Arial;
-    margin: 40px;
+* {
+    box-sizing: border-box;
 }
 
-input {
-    margin: 5px;
+:root {
+    --bg: #f9fbff;
+    --surface: #ffffff;
+    --primary: #2f80ed;
+    --primary-dark: #1e5dbf;
+    --text: #1f2e44;
+    --muted: #6f7c94;
+    --border: #e4e9f4;
+    --success: #27ae60;
+    --error: #eb5757;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top left, #d5e7ff 0%, #f7fbff 45%, #eef5fc 100%);
+    color: var(--text);
+    background-attachment: fixed;
+}
+
+.app-container {
+    max-width: 900px;
+    margin: 36px auto;
+    padding: 12px;
+    flex: 1 0 auto;
+}
+
+footer.footer {
+    flex-shrink: 0;
+    margin-top: 18px;
+}
+
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(30, 49, 77, 0.08);
+    padding: 24px;
+}
+
+.card--accent {
+    border-left: 4px solid var(--primary);
+}
+
+.card__header h1 {
+    margin: 0;
+    font-size: 1.9rem;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.95rem;
+}
+
+.field input {
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fefefe;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(47, 128, 237, 0.1);
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#btn-salvar, #btn-cancelar {
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+#btn-salvar {
+    color: #fff;
+    background: var(--primary);
+}
+
+#btn-salvar:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+#btn-cancelar {
+    background: #d3d7e4;
+    color: #2c3a50;
+}
+
+#btn-cancelar:hover {
+    background: #b8bfd4;
+    transform: translateY(-1px);
+}
+
+.card__body h2 {
+    margin: 20px 0 10px;
+}
+
+.lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.lista li {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    background: #fcfdff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lista li div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lista li span {
+    color: var(--muted);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.action-buttons .edit,
+.action-buttons .delete {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.action-buttons .edit {
+    background: #f0f5ff;
+    color: #2f80ed;
+    border-color: #b5ccf9;
+}
+
+.action-buttons .edit:hover {
+    background: #dcedff;
+}
+
+.action-buttons .delete {
+    background: #ffeef2;
+    color: #eb5757;
+    border-color: #f8c7ce;
+}
+
+.action-buttons .delete:hover {
+    background: #ffdce2;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.alert {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--success);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 10px 28px rgba(39, 174, 96, 0.25);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 100;
+}
+
+.alert.error {
+    background: var(--error);
+}
+
+.alert.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 560px) {
+    .app-container {
+        margin: 16px;
+        padding: 0;
+    }
+
+    .card {
+        padding: 18px;
+    }
 }
