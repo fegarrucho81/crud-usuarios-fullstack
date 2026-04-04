@@ -12,6 +12,20 @@
     --border: #e4e9f4;
     --success: #27ae60;
     --error: #eb5757;
+    --bg-body: radial-gradient(circle at top left, #d5e7ff 0%, #f7fbff 45%, #eef5fc 100%);
+}
+
+.dark {
+    --bg: #1a1a1a;
+    --surface: #2d2d2d;
+    --primary: #4a90e2;
+    --primary-dark: #357abd;
+    --text: #e0e0e0;
+    --muted: #a0a0a0;
+    --border: #404040;
+    --success: #4caf50;
+    --error: #f44336;
+    --bg-body: radial-gradient(circle at top center, #2a2a2a 0%, #1a1a1a 45%, #0f0f0f 100%);
 }
 
 body {
@@ -21,7 +35,7 @@ body {
     display: flex;
     flex-direction: column;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background: radial-gradient(circle at top left, #d5e7ff 0%, #f7fbff 45%, #eef5fc 100%);
+    background: var(--bg-body);
     color: var(--text);
     background-attachment: fixed;
 }
@@ -36,6 +50,9 @@ body {
 footer.footer {
     flex-shrink: 0;
     margin-top: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.92rem;
 }
 
 
@@ -59,6 +76,22 @@ footer.footer {
 .subtitle {
     margin-top: 8px;
     color: var(--muted);
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--primary);
 }
 
 .form-grid {

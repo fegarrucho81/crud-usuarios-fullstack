@@ -172,4 +172,29 @@ btnCancelar.addEventListener("click", resetForm);
 window.editarUsuario = editarUsuario;
 window.deletarUsuario = deletarUsuario;
 
+// Dark Mode Toggle
+const themeToggle = document.getElementById("theme-toggle");
+const body = document.body;
+
+function setTheme(isDark) {
+    if (isDark) {
+        body.classList.add("dark");
+        themeToggle.textContent = "☀️";
+        localStorage.setItem("theme", "dark");
+    } else {
+        body.classList.remove("dark");
+        themeToggle.textContent = "🌙";
+        localStorage.setItem("theme", "light");
+    }
+}
+
+themeToggle.addEventListener("click", () => {
+    const isDark = !body.classList.contains("dark");
+    setTheme(isDark);
+});
+
+// Load saved theme
+const savedTheme = localStorage.getItem("theme");
+setTheme(savedTheme === "dark");
+
 listarUsuarios();
